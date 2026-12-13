@@ -3,34 +3,370 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>KCDA Member Database</title>
-  <meta name="robots" content="noindex">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="css/app.css?v=2">
+  <title>KCDA · The Karnataka Chemists and Druggists Association (R)</title>
+  <meta name="description" content="The Karnataka Chemists and Druggists Association (R), Bengaluru. Established 1944, affiliated to AIOCD. The united voice of Karnataka's licensed chemists and druggists.">
+  <meta property="og:title" content="KCDA · The Karnataka Chemists and Druggists Association (R)">
+  <meta property="og:description" content="Unite · Serve · Protect. The united voice of Karnataka's licensed chemists since 1944.">
+  <meta property="og:image" content="https://kcda.org.in/assets/img/infomail-cover.jpg">
+  <meta name="theme-color" content="#0b3a46">
+  <link rel="icon" href="assets/img/logo.png">
+  <script>
+    // Old member-database links (kcda.org.in/#/...) now live under /portal/
+    (function () {
+      function toPortal() { if (location.hash.indexOf('#/') === 0) location.replace('portal/' + location.hash); }
+      toPortal(); window.addEventListener('hashchange', toPortal);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Noto+Sans+Kannada:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css?v=1">
 </head>
 <body>
-  <nav class="navbar navbar-expand-md navbar-dark kcda-nav mb-4">
-    <div class="container-lg">
-      <a class="navbar-brand fw-semibold" href="#/">KCDA Member Database</a>
-      <button class="navbar-toggler" type="button" id="navToggle" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
-      <div class="collapse navbar-collapse" id="navMenu">
-        <ul class="navbar-nav me-auto" id="navLinks"></ul>
-        <div class="d-flex align-items-center gap-2" id="navUser"></div>
+
+<!-- Utility bar: contact on the left, member login tucked in the corner -->
+<div class="topbar">
+  <div class="wrap topbar-in">
+    <span class="tb-contact">
+      <a href="mailto:kcdakcda@gmail.com">kcdakcda@gmail.com</a>
+      <span class="dot">·</span>
+      <a href="tel:+918026701215">080-2670 1215</a>
+    </span>
+    <a class="member-login" href="portal/#/login" title="For district associations and KCDA office-bearers">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5Z"/></svg>
+      Member login
+    </a>
+  </div>
+</div>
+
+<header class="site-header" id="top">
+  <div class="wrap header-in">
+    <a class="brand" href="#top">
+      <img src="assets/img/logo.png" alt="KCDA emblem" width="52" height="52">
+      <span class="brand-text">
+        <strong>KCDA <span class="kn">ಕೆಸಿಡಿಎ</span></strong>
+        <small>The Karnataka Chemists and Druggists Association (R)</small>
+      </span>
+    </a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="nav" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#stand">Our stand</a>
+      <a href="#bandh">20 May bandh</a>
+      <a href="#districts">Districts</a>
+      <a href="#infomail">Infomail</a>
+      <a href="#contact" class="nav-cta">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="kn">ಕೆಮಿಸ್ಟ್‌ಗಳ ಏಕತೆಯ ಧ್ವನಿ</span> · The voice of chemists' unity</p>
+      <h1>Karnataka's chemists,<br><em>standing as one.</em></h1>
+      <p class="lead">Since 1944, KCDA has represented the licensed chemists and druggists of Karnataka, protecting
+        patient safety and the livelihood of the neighbourhood chemist. Affiliated to the All India Organisation of
+        Chemists and Druggists (AIOCD).</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#stand">Our stand on e-pharmacy</a>
+        <a class="btn btn-ghost" href="#infomail">Read the May 2026 Infomail</a>
       </div>
     </div>
-  </nav>
-  <main class="container-lg pb-5">
-    <div id="flash"></div>
-    <div id="app"><p class="text-muted">Loading…</p></div>
-  </main>
-  <footer class="text-center text-muted small pb-3">Karnataka Chemists &amp; Druggists Association, Bengaluru</footer>
+    <figure class="hero-flag">
+      <img src="assets/img/flag.png" alt="The KCDA flag, with the motto Unity is our Strength" width="560">
+      <figcaption>The KCDA flag: <em>"Unity is our Strength"</em></figcaption>
+    </figure>
+  </div>
+  <div class="wrap">
+    <dl class="stats">
+      <div><dt>1944</dt><dd>Established</dd></div>
+      <div><dt>~26,000</dt><dd>Chemists in the 20 May 2026 bandh</dd></div>
+      <div><dt>31</dt><dd>Districts of Karnataka</dd></div>
+      <div><dt>AIOCD</dt><dd>Affiliated national body</dd></div>
+    </dl>
+  </div>
+</section>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-  <script src="config.js?v=2"></script>
-  <script src="js/app.js?v=2"></script>
-  <script src="js/member.js?v=2"></script>
-  <script src="js/district.js?v=2"></script>
-  <script src="js/admin.js?v=2"></script>
-  <script>KCDA.start();</script>
+<!-- MOTTO -->
+<section class="motto">
+  <div class="wrap motto-grid">
+    <article>
+      <span class="motto-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 2c-2.7 0-6 1.3-6 3.5V19h12v-2.5C14 14.3 10.7 13 8 13Zm8 0c-.4 0-.8 0-1.3.1 1.4.9 2.3 2 2.3 3.4V19h5v-2.5c0-2.2-3.3-3.5-6-3.5Z"/></svg>
+      </span>
+      <h3>Unite</h3>
+      <p>District and taluka associations across Karnataka act together, because some problems cannot be faced alone.</p>
+    </article>
+    <article>
+      <span class="motto-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2Z"/></svg>
+      </span>
+      <h3>Serve</h3>
+      <p>Service is our identity and public health our duty: day or night, medicine should reach every home.</p>
+    </article>
+    <article>
+      <span class="motto-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.9-4.9 1.4 1.4-6.3 6.3Z"/></svg>
+      </span>
+      <h3>Protect</h3>
+      <p>We protect patients from unchecked online sales and spurious medicine, and protect a trade our elders built over generations.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ABOUT + LEADERSHIP -->
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">About KCDA</p>
+      <h2>A registered association of Karnataka's chemists and druggists</h2>
+      <p class="sec-sub">The Karnataka Chemists and Druggists Association (Regd.), Bengaluru, brings together the
+        district chemists' associations of Karnataka and their taluka associations, retailers and distributors alike.
+        It is affiliated to the All India Organisation of Chemists and Druggists, and publishes the
+        <a href="#infomail">KCDA Infomail</a> news bulletin for its members.</p>
+    </div>
+
+    <h3 class="group-title">KCDA office-bearers</h3>
+    <div class="people">
+      <article class="person">
+        <div class="ph"><img src="assets/img/reddy.png" alt="R. Raghunath Reddy" loading="lazy"></div>
+        <h4>R. Raghunath Reddy</h4>
+        <p class="role">President, KCDA</p>
+        <p class="note">Also President, BPRDF</p>
+      </article>
+      <article class="person">
+        <div class="ph"><img src="assets/img/jeevan.png" alt="Ambekallu Jeevan" loading="lazy"></div>
+        <h4>Ambekallu Jeevan</h4>
+        <p class="role">General Secretary, KCDA</p>
+        <p class="note">Editor, KCDA Infomail · Dy. Org. Secretary, AIOCD</p>
+      </article>
+      <aside class="national">
+        <p class="kicker light">National body</p>
+        <h4>All India Organisation of Chemists &amp; Druggists</h4>
+        <div class="mini-people">
+          <div><img src="assets/img/shinde.png" alt="J. S. Shinde" loading="lazy"><span><b>J. S. Shinde</b>President</span></div>
+          <div><img src="assets/img/singhal.png" alt="Rajiv Singhal" loading="lazy"><span><b>Rajiv Singhal</b>General Secretary</span></div>
+        </div>
+      </aside>
+    </div>
+
+    <blockquote class="quote">
+      <p>"Justice remains unyielding; it endures and stands determined. … As we move forward, let us remain united in
+        our mission to protect the interests of our chemists."</p>
+      <cite>R. Raghunath Reddy, President, KCDA, in <i>Fair and square</i></cite>
+    </blockquote>
+  </div>
+</section>
+
+<!-- OUR STAND -->
+<section class="section tint" id="stand">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Our stand</p>
+      <h2>Three demands, for patients and for chemists</h2>
+      <p class="sec-sub">Raised by the AIOCD and KCDA with the Government of India, including a memorandum to the
+        Hon. Prime Minister submitted through every district's Deputy Commissioner.</p>
+    </div>
+    <div class="demands">
+      <article class="demand">
+        <span class="num">01</span>
+        <h3>Stop the unregulated online sale of medicines</h3>
+        <p class="tag">Withdraw GSR 817(E), dated 28-08-2018</p>
+        <p>GSR 817(E) is a draft amendment to the Drugs and Cosmetics Rules, 1945, meant to regulate e-pharmacies.
+          Eight years later it has been neither enacted nor withdrawn, so e-pharmacies keep operating without a
+          clear legal framework.</p>
+      </article>
+      <article class="demand">
+        <span class="num">02</span>
+        <h3>Stop deep discounting by corporates</h3>
+        <p class="tag">Fair competition for local chemists</p>
+        <p>Corporate-funded online platforms offer discounts of up to 50%. Local chemists work within fixed margins
+          and regulated prices; predatory pricing threatens their survival and creates an uneven market.</p>
+      </article>
+      <article class="demand">
+        <span class="num">03</span>
+        <h3>Prevent spurious medicine</h3>
+        <p class="tag">Withdraw GSR 220(E), dated 26-03-2020</p>
+        <p>GSR 220(E) allowed home delivery of medicines during the Covid-19 lockdown. Continued long after the
+          pandemic, the temporary relaxation has left loopholes that favour e-pharmacies and quick-commerce apps.</p>
+      </article>
+    </div>
+
+    <div class="why">
+      <div class="why-copy">
+        <h3>Why buy from your local licensed chemist?</h3>
+        <p>Online pharmacies have been found distributing antibiotics and habit-forming medicines without the
+          required prescriptions, putting young people especially at risk.</p>
+      </div>
+      <ul class="why-list">
+        <li><b>Prescriptions are checked.</b> A licensed chemist dispenses against a doctor's prescription, not an app's.</li>
+        <li><b>Accountable, every day.</b> Your local chemist cannot simply relocate overnight.</li>
+        <li><b>Genuine medicines.</b> Licensed local sellers keep the supply chain transparent and traceable.</li>
+        <li><b>Personal care.</b> Advice from someone who knows you and your community.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- BANDH -->
+<section class="section" id="bandh">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">20 May 2026 · All India Chemists Strike</p>
+      <h2>A day Karnataka's chemists stood together</h2>
+      <p class="sec-sub">On the call of the AIOCD, KCDA's affiliated district associations closed their shops for a day,
+        led processions and submitted memoranda to the Hon. Prime Minister through their Deputy Commissioners.
+        Medical stores inside private hospitals in Bengaluru stayed open so the public could get essential medicines.</p>
+    </div>
+
+    <ol class="timeline">
+      <li><span>10 May</span><p>District managing committees meet to plan the bandh</p></li>
+      <li><span>15 May</span><p>Press meets inform the public; advance intimation to MPs, officials and Drugs Controllers</p></li>
+      <li><span>20 May</span><p>Shops close statewide; processions, rallies and memoranda in every district</p></li>
+    </ol>
+
+    <div class="facts">
+      <div><b>1,385 / 1,400</b><span>shops closed in Bagalkot district, including chain outlets</span></div>
+      <div><b>300+</b><span>members marched to the Bagalkot District Administration Building</span></div>
+      <div><b>All 11</b><span>taluka associations closed in Vijayapura district</span></div>
+      <div><b>All 7</b><span>taluka associations joined the bandh in Haveri district</span></div>
+    </div>
+
+    <div class="gallery" id="gallery">
+      <figure class="g-wide"><img src="assets/img/g-bagalkot.jpg" alt="" loading="lazy"><figcaption>Bagalkot: members gather to march to the District Administration Building</figcaption></figure>
+      <figure><img src="assets/img/g-gadag.jpg" alt="" loading="lazy"><figcaption>Gadag: memorandum to the Deputy Commissioner after the motor bike rally</figcaption></figure>
+      <figure><img src="assets/img/g-bagalkot-press.jpg" alt="" loading="lazy"><figcaption>Bagalkot: press meet announcing the bandh</figcaption></figure>
+      <figure class="g-wide"><img src="assets/img/g-haveri.jpg" alt="" loading="lazy"><figcaption>Haveri: procession to the Deputy Commissioner's office</figcaption></figure>
+      <figure><img src="assets/img/g-shivamogga.jpg" alt="" loading="lazy"><figcaption>Shivamogga: members in solidarity with the AIOCD bandh</figcaption></figure>
+      <figure><img src="assets/img/g-tumkur.jpg" alt="" loading="lazy"><figcaption>Tumakuru: members gather to march against unregulated e-pharmacy</figcaption></figure>
+      <figure><img src="assets/img/g-haveri-2.jpg" alt="" loading="lazy"><figcaption>Haveri: members present the memorandum</figcaption></figure>
+      <figure><img src="assets/img/g-vijayanagara.jpg" alt="" loading="lazy"><figcaption>Vijayanagara: office-bearers after the rally</figcaption></figure>
+      <figure><img src="assets/img/g-tumkur-2.jpg" alt="" loading="lazy"><figcaption>Tumakuru: office-bearers with officials</figcaption></figure>
+    </div>
+
+    <aside class="appeal">
+      <h3>Appeal to the public</h3>
+      <p>"We sincerely apologise for any inconvenience. Our chemist members are facing intense competition from
+        corporate entities and e-platforms. We urge the government to address our legitimate demands, ensuring that
+        the pharmaceutical trade operates in a truly professional and technical manner."</p>
+      <cite>R. Raghunath Reddy, President, KCDA and BPRDF</cite>
+    </aside>
+  </div>
+</section>
+
+<!-- DISTRICTS -->
+<section class="section tint" id="districts">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">District reports</p>
+      <h2>From every corner of Karnataka</h2>
+      <p class="sec-sub">Highlights from the district associations' reports in the KCDA Infomail.</p>
+    </div>
+    <div class="dist-filter">
+      <input type="search" id="distSearch" placeholder="Find a district…" aria-label="Find a district">
+    </div>
+    <div class="districts" id="distList">
+      <details><summary>Bagalkot</summary><p>1,385 of 1,400 shops closed, including Janaushadhi and chain outlets. Over 300 members marched to the District Administration Building with a memorandum to the Prime Minister.</p></details>
+      <details><summary>Bengaluru (BPRDF)</summary><p>Retailers and distributors closed for the day; medical stores in private hospitals stayed open for the public. KCDA President R. Raghunath Reddy issued an appeal to the public.</p></details>
+      <details><summary>Bengaluru Rural</summary><p>Doddaballapur Taluka President T. D. Shyam Sundar called for stringent regulation of e-pharmacy to protect public health.</p></details>
+      <details><summary>Belagavi</summary><p>Members of Athani Taluka, led by Vijaykumar Burli, submitted a memorandum to the Tahasildar for the Prime Minister.</p></details>
+      <details><summary>Bidar</summary><p>Committee meeting on 10 May and press conference on 15 May; on the day, a procession and memorandum to the Deputy Commissioner.</p></details>
+      <details><summary>Chikkamagaluru</summary><p>President C. E. Vishwanath and Secretary G. Lokesh led a delegation with a memorandum to the Deputy Commissioner.</p></details>
+      <details><summary>Dakshina Kannada</summary><p>Chemists in all talukas closed. President Arun Kumar Shetty and Secretary Dr. A. K. Jamal submitted a memorandum to Deputy Commissioner Darshan H. V.</p></details>
+      <details><summary>Davanagere</summary><p>Jagalur Taluka President K. M. Manjunath stressed the need for stringent regulation of e-pharmacy.</p></details>
+      <details><summary>Gadag</summary><p>A motor bike rally from Jodumaruti Temple to the Deputy Commissioner's office; processions also in Naragund, Mundaragi, Gajendragad and Shirahatti.</p></details>
+      <details><summary>Hassan</summary><p>Memorandum to the Deputy Commissioner; MP Shreyas M. Patel requested to convey the concerns to the Government of India.</p></details>
+      <details><summary>Haveri</summary><p>A large procession led by President Satyanarayan Kelgar; all seven taluka associations joined, with rallies in each taluka.</p></details>
+      <details><summary>Kalaburagi</summary><p>Memorandum through the Deputy Commissioner seeking withdrawal of GSR 817 and 220, led by Secretary Ravindra Joshi.</p></details>
+      <details><summary>Kodagu</summary><p>Called for action against illegal online vendors whose practices may lead to addiction among the youth.</p></details>
+      <details><summary>Kolar</summary><p>Secretary Umesh urged a rethink of GSR 817 and 220, recalling chemists' service during the Covid-19 pandemic.</p></details>
+      <details><summary>Koppal</summary><p>President Kotrappa Korlahalli and Secretary Suresh Jain led the strike.</p></details>
+      <details><summary>Mandya</summary><p>Office-bearers and senior members submitted a memorandum through Assistant Drugs Controller M. J. Khalid.</p></details>
+      <details><summary>Raichur</summary><p>Processions in Manvi, Devdurg, Sindhanur, Gabbur and Maski; memorandum to the Deputy Commissioner.</p></details>
+      <details><summary>Shivamogga</summary><p>Shops closed in solidarity; procession led by President Madhukar Shetty and Secretary Venkatesh.</p></details>
+      <details><summary>Tumakuru</summary><p>A march from Townhall Circle to the Deputy Commissioner's office, led by President N. S. Pandit Jawahar.</p></details>
+      <details><summary>Udupi</summary><p>President Ammunje Ramesh Nayak raised the lack of transparency in online pharmacies; MP Kota Srinivas Poojary wrote to the Union Health Minister.</p></details>
+      <details><summary>Uttara Kannada</summary><p>Nearly all medical stores closed across Karwar, Sirsi, Bhatkal, Mundagod, Kumta, Honnavar and Ankola.</p></details>
+      <details><summary>Vijayanagara</summary><p>A rally from Gandhi Circle to Dr. B. R. Ambedkar Circle against unregulated and illegal e-pharmacy.</p></details>
+      <details><summary>Vijayapura</summary><p>All 11 taluka chemists closed their shops, after a series of meetings and a press meet led by President K. R. Yettinamani.</p></details>
+    </div>
+    <p class="also">Also supported by the Ramanagara (Bengaluru South) and Chikkaballapur district associations.</p>
+  </div>
+</section>
+
+<!-- INFOMAIL -->
+<section class="section" id="infomail">
+  <div class="wrap infomail">
+    <a class="cover" href="assets/docs/KCDA-Infomail-May-2026.pdf" target="_blank" rel="noopener">
+      <img src="assets/img/infomail-cover.jpg" alt="Cover of KCDA Infomail, Special Issue, May 2026" loading="lazy">
+    </a>
+    <div>
+      <p class="kicker">KCDA Infomail <span class="kn">· ಇನ್‌ಫೋಮೇಲ್</span></p>
+      <h2>News Bulletin Journal: Special Issue, May 2026</h2>
+      <p class="sec-sub">32 pages covering the 20 May bandh district by district, the memorandum to the Hon. Prime
+        Minister, the editorial and articles on e-pharmacy, deep discounts and spurious drugs.</p>
+      <ul class="meta">
+        <li><span>Editor</span>Ambekallu Jeevan</li>
+        <li><span>Design and narration</span>Bandu Katti</li>
+      </ul>
+      <a class="btn btn-teal" href="assets/docs/KCDA-Infomail-May-2026.pdf" target="_blank" rel="noopener">
+        Read the issue (PDF, 8 MB)
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact-sec" id="contact">
+  <div class="wrap contact">
+    <div>
+      <p class="kicker light">Contact</p>
+      <h2>Visit or write to us</h2>
+      <address>
+        <b>The Karnataka Chemists and Druggists Association (Regd.)</b><br>
+        3rd Floor, Lakshmi Complex<br>
+        Krishna Rajendra Road<br>
+        Bengaluru 560 002
+      </address>
+      <p class="c-links">
+        <a href="mailto:kcdakcda@gmail.com">kcdakcda@gmail.com</a>
+        <a href="tel:+918026701215">080-2670 1215</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Lakshmi+Complex+Krishna+Rajendra+Road+Bengaluru+560002" target="_blank" rel="noopener">Open in Google Maps</a>
+      </p>
+    </div>
+    <div class="portal-card">
+      <h3>Feedback and news from your district</h3>
+      <p>District and taluka associations are invited to send their news, photographs and feedback for the next
+        edition of the KCDA Infomail.</p>
+      <a class="btn btn-gold" href="mailto:kcdakcda@gmail.com?subject=For%20KCDA%20Infomail">Email KCDA</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <img src="assets/img/logo.png" alt="" width="40" height="40">
+      <span>The Karnataka Chemists and Druggists Association (R), Bengaluru<br><small>Estd. 1944 · Affiliated to AIOCD</small></span>
+    </div>
+    <p class="motto-line">UNITE <i>•</i> SERVE <i>•</i> PROTECT</p>
+    <span class="foot-links"><a class="foot-login" href="portal/#/login">Member login</a> · <a class="foot-login" href="portal/#/register">District registration</a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" aria-label="Close">×</button>
+  <img alt="">
+  <p></p>
+</div>
+
+<script src="assets/site.js?v=1"></script>
 </body>
 </html>
