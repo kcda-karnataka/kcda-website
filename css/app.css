@@ -1,0 +1,17 @@
+body { background: #f4f6fa; }
+.kcda-nav { background: #1f3a68; }
+.card { border: 0; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.page-title { color: #1f3a68; font-weight: 600; }
+.req::after { content: " *"; color: #c00000; }
+.photo-box { width: 150px; height: 200px; border: 1px dashed #999; background: #fafafa;
+             display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.photo-box img { width: 100%; height: 100%; object-fit: cover; }
+.auth-card { max-width: 480px; margin: 5vh auto; }
+.section-title { font-size: .95rem; font-weight: 600; color: #1f3a68; border-bottom: 1px solid #dee2e6;
+                 padding-bottom: .25rem; margin: 1.25rem 0 .75rem; }
+.table-sm td, .table-sm th { vertical-align: middle; }
+.small-mono { font-family: Consolas, monospace; font-size: .85rem; }
+.hidden { display: none !important; }
+.stat { font-size: 1.6rem; font-weight: 600; color: #1f3a68; }
+.pw-box { font-family: Consolas, monospace; font-size: 1.2rem; background: #fff3cd; padding: .5rem 1rem;
+          border-radius: .25rem; display: inline-block; user-select: all; }

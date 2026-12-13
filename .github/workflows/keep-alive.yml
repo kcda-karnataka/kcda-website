@@ -1,0 +1,31 @@
+# Keeps the free Supabase project awake (it pauses after ~7 idle days), and once a
+# month records a heartbeat commit so GitHub does not switch this schedule off
+# (GitHub pauses schedules in repositories with no activity for 60 days).
+name: Keep database awake
+on:
+  schedule:
+    - cron: '30 0 * * *'   # every day at 06:00 IST
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping the database
+        run: |
+          out=$(curl -sf --retry 3 --retry-delay 20 -X POST \
+            "https://epepbvflidbzrgjmnypg.supabase.co/rest/v1/rpc/ping" \
+            -H "apikey: sb_publishable_FYJo4hg-yK5orpOIZ0gckw_fqddjsBo" \
+            -H "Content-Type: application/json" -d '{}')
+          echo "Database answered: $out"
+      - name: Monthly heartbeat commit
+        run: |
+          if [ "$(date -u +%d)" != "01" ] && [ "${{ github.event_name }}" != "workflow_dispatch" ]; then exit 0; fi
+          git clone --depth 1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" repo
+          cd repo
+          date -u +"%Y-%m-%d %H:%M UTC" > .github/heartbeat.txt
+          git config user.name "kcda-keep-alive"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/heartbeat.txt
+          git commit -m "Monthly heartbeat" && git push || echo "nothing to commit"
